@@ -92,7 +92,7 @@ def _set_combo_value(
 
 def make_rtk_tab(
     config_holder: ConfigHolder,
-    collection_service,
+    rtk_service,
     save_config_fn=None,
     on_goto_rtk_help=None,
 ):
@@ -433,7 +433,7 @@ def make_rtk_tab(
                 "Please enter both a deck name and a note type name."
             )
 
-        success, message = collection_service.create_rtk_deck_and_note_type(
+        success, message = rtk_service.get_or_create_rtk_deck_and_note_type(
             deck_name=deck_name,
             note_type_name=note_type_name,
             create_all_notes=create_all,
@@ -443,9 +443,9 @@ def make_rtk_tab(
             raise JapaneseMiningError(message)
 
         if save_config_fn:
-            save_config_fn(collection_service._config)
+            save_config_fn(config_holder.config)
 
-        cfg = collection_service._config
+        cfg = config_holder._config
         _set_combo_value(rtk_deck_cb, cfg.rtk_deck, _deck_names())
         _set_combo_value(rtk_note_type_cb, cfg.rtk_note_type, _note_type_names())
         refresh_rtk_fields(cfg.rtk_note_type, preserve_missing=True)
@@ -639,7 +639,7 @@ def make_rtk_tab(
             return CreateAndImportResult()
 
         def op(col):
-            marked, created = collection_service.import_known_kanji_from_file(
+            marked, created = rtk_service.import_known_kanji_from_file(
                 path, **_schedule_opts()
             )
             return CreateAndImportResult(kanji_imported=marked, notes_created=created)
@@ -650,7 +650,7 @@ def make_rtk_tab(
 
     def on_heisig_import() -> CreateAndImportResult:
         push_mapping_to_config()
-        marked, created = collection_service.import_known_kanji_up_to_heisig(
+        marked, created = rtk_service.import_known_kanji_up_to_heisig(
             heisig_spin.value(), **_schedule_opts()
         )
         return CreateAndImportResult(kanji_imported=marked, notes_created=created)

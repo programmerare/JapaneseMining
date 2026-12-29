@@ -187,7 +187,7 @@ def _make_mining_list_card() -> tuple[QFrame, QVBoxLayout]:
 
 def make_general_tab(
     config_holder: ConfigHolder,
-    collection_service=None,
+    mining_service=None,
     save_config_fn=None,
     on_goto_help=None,
 ):
@@ -275,12 +275,12 @@ def make_general_tab(
     create_btn = make_primary_button("Create JapaneseMining note type")
 
     def on_create_mining_note_type():
-        if collection_service is None:
-            tooltip("Collection service not available.")
+        if mining_service is None:
+            tooltip("Mining service not available.")
             return
 
         name = mining_note_type_cb.currentText().strip() or "JapaneseMining"
-        ok, message = collection_service.create_mining_note_type(
+        ok, message = mining_service.create_mining_note_type(
             note_type_name=name,
             set_as_default=True,
         )

@@ -21,7 +21,8 @@ from ...domain.errors import JapaneseMiningError
 def make_show_settings(
     config_holder: ConfigHolder,
     save_config_fn,
-    collection_service,
+    mining_service,
+    rtk_service,
     deepl_service,
     backup_service=None,
 ):
@@ -51,7 +52,7 @@ def make_show_settings(
         # --- build tabs ---
         tab, title, apply_fn = make_general_tab(
             config_holder,
-            collection_service,
+            mining_service,
             save_config_fn,
             on_goto_help=lambda: goto_help("note_type"),
         )
@@ -60,7 +61,7 @@ def make_show_settings(
 
         tab, title, apply_fn = make_rtk_tab(
             config_holder,
-            collection_service,
+            rtk_service,
             save_config_fn,
             on_goto_rtk_help=lambda: goto_help("rtk"),
         )
