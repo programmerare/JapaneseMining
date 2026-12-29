@@ -128,7 +128,7 @@ class RTKService():
             return False
 
         note = self._create_rtk_note(kanji=kanji_char, tags=tags or ["Self-Added"], heisig_rows=heisig_rows)
-        deck_id = self._collection_service.get_deck_id_by_deck_name(self._config.rtk_deck)
+        deck_id = self._collection_service.get_or_create_deck_id_by_deck_name(self._config.rtk_deck)
         self._collection_service.add_note(note, deck_id)
         return True
 
@@ -209,7 +209,7 @@ class RTKService():
                 "the full standard RTK note type for you."
             )
 
-        self._collection_service.get_deck_id_by_deck_name(deck_name)  # creates the deck if missing
+        self._collection_service.get_or_create_deck_id_by_deck_name(deck_name)  # creates the deck if missing
         self._config.rtk_deck = deck_name
         self._config.rtk_note_type = note_type_name
         self._sync_rtk_field_mappings(model, created=created)
@@ -350,7 +350,7 @@ class RTKService():
                 details=f"Put {HEISIG_KANJI_FILE} in the Anki media folder or in the add-on's vendor/ directory.",
             )
 
-        deck_id = self._collection_service.get_deck_id_by_deck_name(deck_name)
+        deck_id = self._collection_service.get_or_create_deck_id_by_deck_name(deck_name)
         created = filled = 0
         for kanji in sort_kanji_by_sixth_edition(heisig_rows):
             row = heisig_rows[kanji]
@@ -509,7 +509,7 @@ class RTKService():
             )
 
         known_set, known_keywords = self._resolve_known_entries(entries, heisig_rows, fill_keywords)
-        deck_id = self._collection_service.get_deck_id_by_deck_name(self._config.rtk_deck)
+        deck_id = self._collection_service.get_or_create_deck_id_by_deck_name(self._config.rtk_deck)
 
         notes_created = 0
         for kanji in sort_kanji_by_sixth_edition(heisig_rows):
