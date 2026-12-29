@@ -322,7 +322,7 @@ class RTKService():
         self._collection_service.add_template_to_model(model, template)
 
         model = set_model_css(model, RTK_CARD_CSS)
-        self._collection_service.add_model(model)
+        self._collection_service.add_model_to_models(model)
         return model, True
 
     def _sync_rtk_field_mappings(self, model: dict, *, created: bool) -> None:

@@ -169,7 +169,7 @@ class MiningService:
 
         # Set the model CSS
         model = set_model_css(model, MINING_CARD_CSS)
-        self._collection_service.add_model(model)
+        self._collection_service.add_model_to_models(model)
         return model
 
     def _apply_mining_config(self, note_type_name: str, *, set_as_default: bool = True):

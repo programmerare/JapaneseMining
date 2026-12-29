@@ -410,7 +410,7 @@ class BackupService:
                 return existing
 
         unique_name = f"{snap.name or 'RTK_Backup'}__restore_{uuid.uuid4().hex[:8]}"
-        model = self._collection_service.add_model(unique_name)
+        model = self._collection_service.add_model_to_models(unique_name)
 
         for field_name in snap.fields:
             field = self._collection_service.create_new_model_field(field_name)
