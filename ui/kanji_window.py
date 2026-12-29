@@ -358,7 +358,8 @@ def _run_collection_op(op_callable, *, show_tooltip: bool, parent, on_success_ex
     ).run_in_background()
 
 
-def _build_heatmap_tab(kanji_data_service, collection_service, config_holder) -> QWidget:
+
+def _build_heatmap_tab(kanji_data_service, rtk_service, config_holder) -> QWidget:
     """Build the Heat Map tab content. Returns the root widget for the tab.
 
     Data is held in a mutable state dict so Export / Add Unknown can refresh
@@ -540,7 +541,7 @@ def _build_heatmap_tab(kanji_data_service, collection_service, config_holder) ->
     )
     add_unknown_btn.clicked.connect(
         lambda: _run_collection_op(
-            collection_service.add_unknown_kanji,
+            rtk_service.add_unknown_kanji,
             show_tooltip=_show_tooltip(),
             parent=mw,
             on_success_extra=refresh_heatmap,
@@ -554,7 +555,7 @@ def _build_heatmap_tab(kanji_data_service, collection_service, config_holder) ->
     )
     export_btn.clicked.connect(
         lambda: _run_collection_op(
-            collection_service.export_learned_kanji,
+            rtk_service.export_learned_kanji,
             show_tooltip=_show_tooltip(),
             parent=mw,
             on_success_extra=refresh_heatmap,
@@ -675,7 +676,7 @@ def _build_difficult_tab(kanji_data_service, *, auto_refresh: bool = True) -> QW
 # ── Public factory ───────────────────────────────────────────────────────
 
 
-def make_show_kanji(kanji_data_service, collection_service, config_holder):
+def make_show_kanji(kanji_data_service, rtk_service, config_holder):
     """Return a callable that opens the combined Kanji dialog.
 
     config_holder is required so show_tooltip is read live from Settings.
@@ -698,7 +699,7 @@ def make_show_kanji(kanji_data_service, collection_service, config_holder):
         tabs = QTabWidget()
 
         heatmap_page = _build_heatmap_tab(
-            kanji_data_service, collection_service, config_holder
+            kanji_data_service, rtk_service, config_holder
         )
         tabs.addTab(heatmap_page, "Heat Map")
 

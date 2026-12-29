@@ -77,7 +77,7 @@ def setup_addon():
     """Set up the JapaneseMining add-on: services, hooks, menu, timers."""
     config_holder = ConfigHolder(load_config())
 
-    collection_service = CollectionService(config_holder)
+    collection_service = CollectionService()
     kanji_data_service = KanjiDataService(config_holder, collection_service)
     rtk_service = RTKService(config_holder, collection_service, kanji_data_service)
     mining_service = MiningService(config_holder, collection_service, kanji_data_service, rtk_service)

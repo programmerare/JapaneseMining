@@ -9,10 +9,19 @@ from .kanji_window import make_show_kanji
 from .todays_progress import make_show_todays_progress
 from ..config import ConfigHolder
 
-
+"""
 def setup_menu(
     config_holder: ConfigHolder,
     collection_service,
+    kanji_data_service,
+    show_settings,
+):
+"""
+
+def setup_menu(
+    config_holder: ConfigHolder,
+    mining_service,
+    rtk_service,
     kanji_data_service,
     show_settings,
 ):
@@ -28,7 +37,7 @@ def setup_menu(
     # Show Kanji (Heat Map + Difficult Kanji)
     show_kanji = make_show_kanji(
         kanji_data_service,
-        collection_service,
+        rtk_service,
         config_holder,
     )
     action = QAction("Show Kanji", mw)
@@ -49,7 +58,7 @@ def setup_menu(
     action = QAction("Soft Update Everything", mw)
     action.triggered.connect(
         lambda: _run_update_op(
-            collection_service.soft_update_everything,
+            mining_service.soft_update_everything,
             show_tooltip=config_holder.config.show_tooltip,
         )
     )
@@ -59,7 +68,7 @@ def setup_menu(
     action = QAction("Force Update Keywords", mw)
     action.triggered.connect(
         lambda: _run_update_op(
-            collection_service.force_update_keywords,
+            mining_service.force_update_keywords,
             show_tooltip=config_holder.config.show_tooltip,
         )
     )
@@ -69,7 +78,7 @@ def setup_menu(
     action = QAction("Force Update Meanings", mw)
     action.triggered.connect(
         lambda: _run_update_op(
-            collection_service.force_update_meanings,
+            mining_service.force_update_meanings,
             show_tooltip=config_holder.config.show_tooltip,
         )
     )
@@ -79,7 +88,7 @@ def setup_menu(
     action = QAction("Force Update Everything", mw)
     action.triggered.connect(
         lambda: _run_update_op(
-            collection_service.force_update_everything,
+            mining_service.force_update_everything,
             show_tooltip=config_holder.config.show_tooltip,
         )
     )
