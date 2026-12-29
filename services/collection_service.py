@@ -34,13 +34,13 @@ class CollectionService:
 
     def get_note_by_note_id(self, note_id: NoteId) -> Note | None:
         """Return the note with the given ID, or None if not found."""
-        if not isinstance(note_id, NoteId):
+        if not isinstance(note_id, int):
             raise TypeError(f"get_note_by_note_id expects a NoteId, got {type(note_id).__name__}")
         return self._col.get_note(note_id)
 
     def get_note_by_card_id(self, card_id: CardId) -> Note | None:
         """Return the note associated with the given card ID, or None if not found."""
-        if not isinstance(card_id, CardId):
+        if not isinstance(card_id, int):
             raise TypeError(f"get_note_by_card_id expects a CardId, got {type(card_id).__name__}")
         return self._col.get_card(card_id).note()
 
@@ -58,7 +58,7 @@ class CollectionService:
 
     def get_card_by_card_id(self, card_id: CardId) -> Card | None:
         """Return the card with the given ID, or None if not found."""
-        if not isinstance(card_id, CardId):
+        if not isinstance(card_id, int):
             raise TypeError(f"get_card_by_card_id expects a CardId, got {type(card_id).__name__}")
         return self._col.get_card(card_id)
 
@@ -70,13 +70,13 @@ class CollectionService:
 
     def get_card_stats_data_by_card_id(self, card_id: CardId) -> CardStatsResponse:
         """Return the card stats for the given card id."""
-        if not isinstance(card_id, CardId):
+        if not isinstance(card_id, int):
             raise TypeError(f"get_card_stats_data_by_card_id expects a CardId, got {type(card_id).__name__}")
         return self._col.card_stats_data(card_id)
 
     def get_card_type_by_card_id(self, card_id: CardId) -> str | None:
         """Return the card type for the given card id."""
-        if not isinstance(card_id, CardId):
+        if not isinstance(card_id, int):
             raise TypeError(f"get_card_type_by_card_id expects a CardId, got {type(card_id).__name__}")
         card = self._col.get_card(card_id)
         if not card:
@@ -85,7 +85,7 @@ class CollectionService:
 
     def get_card_queue_by_card_id(self, card_id: CardId) -> str | None:
         """Return the card queue for the given card id."""
-        if not isinstance(card_id, CardId):
+        if not isinstance(card_id, int):
             raise TypeError(f"get_card_queue_by_card_id expects a CardId, got {type(card_id).__name__}")
         card = self._col.get_card(card_id)
         if not card:
@@ -98,7 +98,7 @@ class CollectionService:
 
     def get_deck_name_by_card_id(self, card_id: CardId) -> str | None:
         """Return the deck name for the given card id."""
-        if not isinstance(card_id, CardId):
+        if not isinstance(card_id, int):
             raise TypeError(f"get_deck_name_by_card_id expects a CardId, got {type(card_id).__name__}")
         card = self._col.get_card(card_id)
         if not card:
@@ -115,7 +115,7 @@ class CollectionService:
         """Add a note to the collection in the specified deck."""
         if not isinstance(note, Note):
             raise TypeError(f"add_note expects a Note, got {type(note).__name__}")
-        if not isinstance(deck_id, DeckId):
+        if not isinstance(deck_id, int):
             raise TypeError(f"add_note expects a DeckId (int), got {type(deck_id).__name__}")
         return self._col.add_note(note, deck_id)
 
