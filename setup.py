@@ -112,7 +112,7 @@ def setup_addon():
         if editor is None or getattr(editor, "web", None) is None:
             return
         try:
-            hypertts_service.add_audio(problem, note, editor)
+            hypertts_service.add_audio_to_note(problem, note, editor)
         except JapaneseMiningError as e:
             _show_mining_error(e)
 
