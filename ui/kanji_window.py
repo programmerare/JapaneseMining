@@ -378,15 +378,14 @@ def _build_heatmap_tab(kanji_data_service, rtk_service, config_holder) -> QWidge
     }
 
     def load_state():
-        learned, remaining, learned_count, total, keywords, knowledge = (
-            kanji_data_service.get_heatmap_data()
-        )
-        state["all_kanji"] = learned + remaining
-        state["learned_set"] = set(learned)
-        state["keywords"] = keywords
-        state["knowledge"] = knowledge
-        state["learned_count"] = learned_count
-        state["total"] = total
+        data = kanji_data_service.get_heatmap_data()
+
+        state["all_kanji"] = data.learned + data.remaining
+        state["learned_set"] = set(data.learned)
+        state["keywords"] = data.keywords
+        state["knowledge"] = data.knowledge
+        state["learned_count"] = data.learned_count
+        state["total"] = data.total_count
 
     load_state()
 
