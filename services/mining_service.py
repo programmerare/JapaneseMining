@@ -281,7 +281,7 @@ class MiningService:
             note["Kanji is known"] = plan.kanji_is_known
             if plan.newly_known:
                 # Genuine I/O side effect — writing to today's-known-card log.
-                self._kanji_data_save_todays_known_card(
+                self._kanji_data_service.save_todays_known_card(
                     get_field(note, "Word"),
                     get_field(note, "Reading"),
                     get_field(note, "Meaning"),
