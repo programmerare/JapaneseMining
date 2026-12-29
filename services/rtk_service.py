@@ -27,7 +27,7 @@ from ..domain.model_utils import (
 from ..domain.note_utils import get_note_type_name, has_field, get_field, set_field
 from ..domain.notetype_utils import set_template_question_format, set_template_answer_format
 from ..domain.results import UpdateResult
-from ..domain.rtk_config import require_rtk_configured, rtk_configured
+from ..domain.rtk_config import require_rtk_configured, is_rtk_configured
 from ..domain.rtk_notes import (
     heisig_keyword,
     sixth_edition_number,
@@ -110,7 +110,7 @@ class RTKService():
         """
         if not isinstance(kanji, str):
             raise TypeError(f"add_kanji_to_rtk_deck expects a str, got {type(kanji).__name__}")
-        if not rtk_configured(self._config):
+        if not is_rtk_configured(self._config):
             return False
 
         kanji_char = self._first_kanji_char(kanji)
@@ -456,7 +456,7 @@ class RTKService():
         schedule_min_days: int, schedule_max_days: int,
     ) -> tuple[int, int]:
         """Mark kanji as known. Falls back to a disk-only cache update if no RTK deck is configured."""
-        if not rtk_configured(self._config):
+        if not is_rtk_configured(self._config):
             return self._mark_known_without_deck(entries)
         return self._apply_known_kanji_to_deck(
             entries, fill_keywords=fill_keywords, suspend=suspend,
