@@ -141,9 +141,9 @@ class CollectionService:
     
     def add_field_to_model(self, model: NotetypeDict, field: FieldDict) -> None:
         """Add a field to the given model (note type)."""
-        if not isinstance(model, NotetypeDict):
+        if not isinstance(model, dict):
             raise TypeError(f"add_field_to_model expects a NotetypeDict (dict), got {type(model).__name__}")
-        if not isinstance(field, FieldDict):
+        if not isinstance(field, dict):
             raise TypeError(f"add_field_to_model expects a FieldDict (dict), got {type(field).__name__}")
         return self._col.models.add_field(model, field)
     
@@ -155,15 +155,15 @@ class CollectionService:
     
     def add_template_to_model(self, model: NotetypeDict, template: TemplateDict) -> None:
         """Add a card template to the given model (note type)."""
-        if not isinstance(model, NotetypeDict):
+        if not isinstance(model, dict):
             raise TypeError(f"add_template_to_model expects a NotetypeDict (dict), got {type(model).__name__}")
-        if not isinstance(template, TemplateDict):
+        if not isinstance(template, dict):
             raise TypeError(f"add_template_to_model expects a TemplateDict (dict), got {type(template).__name__}")
         return self._col.models.add_template(model, template)
     
     def add_model_to_models(self, model: NotetypeDict) -> OpChangesWithId:
         """Add a model (note type) to the collection."""
-        if not isinstance(model, NotetypeDict):
+        if not isinstance(model, dict):
             raise TypeError(f"add_model_to_models expects a NotetypeDict (dict), got {type(model).__name__}")
         return self._col.models.add(model)
     
