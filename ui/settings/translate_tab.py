@@ -16,7 +16,7 @@ from aqt.qt import (
 )
 from copy import deepcopy
 
-from ...config import ConfigHolder, default_translate_profile
+from ...config import ConfigHolder, get_default_translate_profile
 from ..ui_styles import (
     make_scrollable_page,
     make_section_card,
@@ -292,7 +292,7 @@ def make_translate_tab(
         name = state["active"]
         if not name:
             return
-        p = state["profiles"].setdefault(name, default_translate_profile())
+        p = state["profiles"].setdefault(name, get_default_translate_profile())
         p["source_field"] = source_field_cb.currentText().strip()
         p["target_field"] = target_field_cb.currentText().strip()
         src = source_lang_cb.currentData()
@@ -306,7 +306,7 @@ def make_translate_tab(
         state["profiles"][name] = p
 
     def load_profile_into_ui(name: str):
-        profile = state["profiles"].get(name) or default_translate_profile()
+        profile = state["profiles"].get(name) or get_default_translate_profile()
         state["active"] = name
 
         # Fields change per note type — rebuild those combos
@@ -377,7 +377,7 @@ def make_translate_tab(
             return
 
         persist_current_profile()
-        state["profiles"][note_type] = default_translate_profile()
+        state["profiles"][note_type] = get_default_translate_profile()
         state["active"] = note_type
         refresh_profile_combo()
         load_profile_into_ui(note_type)

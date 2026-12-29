@@ -449,7 +449,7 @@ def _migrate_to_translate_profiles(data: dict) -> dict:
         old_note_type = (
             data.get("mining_note_type") or data.get("card_type") or "JapaneseMining"
         )
-        profile = default_translate_profile()
+        profile = get_default_translate_profile()
         # Honour any leftover flat target language from older configs
         legacy_target = str(data.get("deepl_target_lang") or "").strip()
         if legacy_target:
@@ -461,7 +461,7 @@ def _migrate_to_translate_profiles(data: dict) -> dict:
         name = str(name or "").strip()
         if not name:
             continue
-        p = default_translate_profile()
+        p = get_default_translate_profile()
         if isinstance(raw, dict):
             for key in TRANSLATE_PROFILE_KEYS:
                 if key in raw and raw[key] is not None:
@@ -480,7 +480,7 @@ def _migrate_to_translate_profiles(data: dict) -> dict:
         clean_profiles[name] = p
 
     if not clean_profiles:
-        clean_profiles["JapaneseMining"] = default_translate_profile()
+        clean_profiles["JapaneseMining"] = get_default_translate_profile()
 
     data["translate_profiles"] = clean_profiles
 
