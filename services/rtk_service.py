@@ -609,7 +609,7 @@ class RTKService():
         Returns None if the CSV can't be found at all.
         """
         path = resolve_heisig_csv(
-            media_dir=Path(self._collection_service.get_media_path()),
+            media_dir=Path(self._collection_service.get_path_to_media()),
             addon_dir=self._addon_dir,
         )
         if path is None:
