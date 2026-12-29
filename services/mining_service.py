@@ -10,7 +10,7 @@ from ..cards.mining_card_template import (
     MINING_CARD_CSS,
 )
 from .collection_service import CollectionService
-from ..config import ConfigHolder, is_valid_mining_note_type
+from ..config import ConfigHolder, is_valid_mining_note_type, REQUIRED_MINING_FIELDS
 from ..domain.errors import JapaneseMiningError
 from ..domain.kanji import is_kanji
 from ..domain.model_utils import set_model_field_size, set_model_field_font, set_model_sort_field, set_model_css, get_fields_from_model
@@ -126,7 +126,7 @@ class MiningService:
             model = self._build_mining_model(note_type_name)
         else:
             missing = [
-                f for f in self._REQUIRED_MINING_FIELDS
+                f for f in REQUIRED_MINING_FIELDS
                 if f not in get_fields_from_model(model)
             ]
             if missing:
@@ -148,7 +148,7 @@ class MiningService:
         model = self._collection_service.create_new_model(note_type_name)
 
         # Add required fields
-        for name in self._REQUIRED_MINING_FIELDS:
+        for name in REQUIRED_MINING_FIELDS:
             field = self._collection_service.create_new_model_field(name)
             field = set_model_field_size(field, 12)
             field = set_model_field_font(field, "Arial")
@@ -190,7 +190,7 @@ class MiningService:
         if not self._mining_fields_ok(note):
             raise JapaneseMiningError(
                 f"Note {note.id} is missing required fields. Please check your note and your notetype {self._config.mining_note_type}.",
-                details=f"Missing fields: {', '.join(f for f in self._REQUIRED_MINING_FIELDS if f not in note)}",
+                details=f"Missing fields: {', '.join(f for f in REQUIRED_MINING_FIELDS if f not in note)}",
             )
 
         plan = self._plan_kanji_field_updates(
@@ -324,4 +324,4 @@ class MiningService:
 
     def _mining_fields_ok(self, note: Note) -> bool:
         """Check if a JapaneseMining note has all required fields."""
-        return all(name in note for name in self._REQUIRED_MINING_FIELDS)
+        return all(name in note for name in REQUIRED_MINING_FIELDS)
