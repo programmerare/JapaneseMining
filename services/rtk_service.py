@@ -184,9 +184,9 @@ class RTKService():
         states = aggregate_kanji_learning_state(observations)
         rows, cache, count_learned, count_not_learned = self._build_learned_kanji_export(states)
 
-        if self._kanji_data:
-            self._kanji_data.save_learned_kanji(rows, cache)
-            self._kanji_data.clear_update_needed()
+        if self._kanji_data_service:
+            self._kanji_data_service.save_learned_kanji(rows, cache)
+            self._kanji_data_service.clear_update_needed()
 
         return UpdateResult(learned_kanji=count_learned, not_learned_kanji=count_not_learned)
 
@@ -254,7 +254,7 @@ class RTKService():
         if not entries:
             return 0, 0
 
-        self._kanji_data.load_learned_kanji()
+        self._kanji_data_service.load_learned_kanji()
         return self._apply_known_kanji(
             entries, fill_keywords=fill_keywords, suspend=suspend,
             schedule_min_days=schedule_min_days, schedule_max_days=schedule_max_days,
@@ -286,7 +286,7 @@ class RTKService():
         if not entries:
             return 0, 0
 
-        self._kanji_data.load_learned_kanji()
+        self._kanji_data_service.load_learned_kanji()
         return self._apply_known_kanji(
             entries, fill_keywords=fill_keywords, suspend=suspend,
             schedule_min_days=schedule_min_days, schedule_max_days=schedule_max_days,
@@ -465,7 +465,7 @@ class RTKService():
 
     def _mark_known_without_deck(self, entries: list[tuple[str, str]]) -> tuple[int, int]:
         """No RTK deck configured yet: update the on-disk known-kanji cache only, nothing to create cards in."""
-        cache = dict(self._kanji_data.get_learned_kanji())
+        cache = dict(self._kanji_data_service.get_learned_kanji())
         marked = 0
         for raw_kanji, keyword in entries:
             kanji = self._first_kanji_char(raw_kanji)
@@ -487,7 +487,7 @@ class RTKService():
             }
             for k, v in sorted(cache.items(), key=lambda kv: (not kv[1].get("Learned"), kv[0]))
         ]
-        self._kanji_data.save_learned_kanji(rows, cache)
+        self._kanji_data_service.save_learned_kanji(rows, cache)
         return marked, 0
 
     def _apply_known_kanji_to_deck(
@@ -698,7 +698,7 @@ class RTKService():
         if alt_kanji and alt_field and has_field(note, alt_field):
             set_field(note, alt_field, alt_kanji)
         if meanings_field and has_field(note, meanings_field):
-            meanings = self._kanji_data.get_kanji_meanings(kanji) or []
+            meanings = self._kanji_data_service.get_kanji_meanings(kanji) or []
             set_field(note, meanings_field, " · ".join(m for m in meanings if m))
 
         for tag in ["JapaneseMining::RTK", *(tags or [])]:
@@ -719,7 +719,7 @@ class RTKService():
         currently empty (never overwrites user data). Returns True if anything changed.
         """
         kanji = row.get("kanji", "").strip()
-        meanings = self._kanji_data.get_kanji_meanings(kanji) if kanji else []
+        meanings = self._kanji_data_service.get_kanji_meanings(kanji) if kanji else []
         values = build_rtk_field_values(row, kanji_meanings=meanings)
 
         changed = False
