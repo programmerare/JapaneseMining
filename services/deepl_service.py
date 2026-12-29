@@ -24,6 +24,14 @@ class DeeplService(TranslationService):
 
         translation = self._call_deepl_api(text, source_lang, target_lang, self._deepl_base_url(), self._config.deepl_api_key)
 
+        if not note.hasField(target_field):
+            raise JapaneseMiningError(
+                f"Target field “{target_field}” does not exist on this note.",
+                details=(
+                    f"Note type: {note.note_type()['name']}\n"
+                    "Open Settings → Translate and pick a valid target field."
+                ),
+            )
         note[target_field] = translation
         editor.loadNote()
         return translation
