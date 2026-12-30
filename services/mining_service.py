@@ -303,7 +303,7 @@ class MiningService:
             notes = [note]
         else:
             notes = (
-                self.self._collection_service.get_note_by_note_id(note_id)
+                self._collection_service.get_note_by_note_id(note_id)
                 for note_id in self._collection_service.find_notes_by_query(
                     f"note:{self._config.mining_note_type}"
                 )
