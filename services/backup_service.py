@@ -375,7 +375,7 @@ class BackupService:
         return f"Backup_{stamp}"
 
     def _create_note_from_snapshot(self, entry: NoteSnapshot, model) -> Note:
-        note = self._collection_service.new_note(model)
+        note = self._collection_service.create_new_note(model)
         for field_name, value in entry.fields.items():
             if field_name in note:
                 note[field_name] = value or ""

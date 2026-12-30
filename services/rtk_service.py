@@ -687,7 +687,7 @@ class RTKService():
                 f"RTK note type '{self._config.rtk_note_type}' not found. Please check your settings.",
                 details="Open Settings -> RTK and set the note type.",
             )
-        note = self._collection_service.new_note(model)
+        note = self._collection_service.create_new_note(model)
 
         kanji_field = self._config.rtk_kanji_field
         alt_field = self._config.rtk_alternative_kanji_field

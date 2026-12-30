@@ -32,6 +32,12 @@ class CollectionService:
         """Return a list of all models (note types) in the collection."""
         return self._col.models
 
+    def create_new_note(self, model: NotetypeDict) -> Note:
+        """Create a new note with the given model (note type)."""
+        if not isinstance(model, dict):
+            raise TypeError(f"create_new_note expects a NotetypeDict (dict), got {type(model).__name__}")
+        return self._col.new_note(model)
+
     def get_note_by_note_id(self, note_id: NoteId) -> Note | None:
         """Return the note with the given ID, or None if not found."""
         if not isinstance(note_id, int):
