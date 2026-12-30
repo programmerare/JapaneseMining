@@ -1,23 +1,20 @@
 import math
 
 
-def get_card_knowledge(self, card) -> float:
+def get_card_knowledge(card, card_stats) -> float:
     """
-    Impure: extracts stability/retrievability from Anki's card stats calling collection_service
+    Extracts stability/retrievability from Anki's card stats
     """
-    if card.type == 0:
-        return 0.0
 
     stability = retrievability = None
     try:
-        stats = self._collection_service.get_card_stats_data_by_card_id(card.id)
         for attr in ("stability", "fsrs_stability", "s"):
-            if hasattr(stats, attr) and getattr(stats, attr) is not None:
-                stability = float(getattr(stats, attr))
+            if hasattr(card_stats, attr) and getattr(card_stats, attr) is not None:
+                stability = float(getattr(card_stats, attr))
                 break
         for attr in ("retrievability", "fsrs_retrievability", "r"):
-            if hasattr(stats, attr) and getattr(stats, attr) is not None:
-                retrievability = float(getattr(stats, attr))
+            if hasattr(card_stats, attr) and getattr(card_stats, attr) is not None:
+                retrievability = float(getattr(card_stats, attr))
                 break
     except Exception:
         pass

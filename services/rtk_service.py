@@ -411,7 +411,10 @@ class RTKService():
             note = self._collection_service.get_note_by_card_id(card_id)
             reviewed = self._collection_service.get_card_type_by_card_id(card_id) != 0  # 0 = new (incl. suspended-new)
             suspended = self._collection_service.get_card_queue_by_card_id(card_id) == -1
-            knowledge = get_card_knowledge(card) if reviewed else 0.0
+
+            card_stats = self._collection_service.get_card_by_card_id(card_id)
+            knowledge = get_card_knowledge(card, card_stats) if reviewed else 0.0
+
             keyword = get_field(note, keyword_field) if keyword_field and has_field(note, keyword_field) else ""
 
             if kanji_field and has_field(note, kanji_field):
