@@ -69,7 +69,7 @@ class DeeplService(TranslationService):
                     "Open Settings → Translate and pick a valid target field."
                 ),
             )
-        if source_lang not in note:
+        if not source_lang:
             raise JapaneseMiningError(
                 f"Source language “{source_lang}” does not exist on this note.",
                 details=(
@@ -77,7 +77,7 @@ class DeeplService(TranslationService):
                     "Open Settings → Translate and pick a valid source language."
                 ),
             )
-        if target_lang not in note:
+        if not target_lang:
             raise JapaneseMiningError(
                 f"Target language “{target_lang}” does not exist on this note.",
                 details=(
