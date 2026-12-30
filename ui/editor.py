@@ -17,7 +17,7 @@ def make_translate_btn_setup(deepl_service, config_holder: ConfigHolder):
 
         def on_translate(editor):
             try:
-                deepl_service.translate(editor)
+                deepl_service.translate_text(editor)
             except JapaneseMiningError as e:
                 parent = (
                     editor.widget if editor and getattr(editor, "widget", None) else mw
