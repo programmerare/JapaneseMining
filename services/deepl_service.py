@@ -3,6 +3,7 @@ from aqt.editor import Editor
 
 from ..config import ConfigHolder
 from ..domain.errors import JapaneseMiningError
+from ..domain.note_utils import has_field
 from .translation_service import TranslationService
 
 
@@ -24,7 +25,7 @@ class DeeplService(TranslationService):
 
         translation = self._call_deepl_api(text, source_lang, target_lang, self._deepl_base_url(), self._config.deepl_api_key)
 
-        if not note.hasField(target_field):
+        if not has_field(note, target_field):
             raise JapaneseMiningError(
                 f"Target field “{target_field}” does not exist on this note.",
                 details=(
