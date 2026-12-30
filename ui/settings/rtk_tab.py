@@ -445,7 +445,7 @@ def make_rtk_tab(
         if save_config_fn:
             save_config_fn(config_holder.config)
 
-        cfg = config_holder._config
+        cfg = config_holder.config
         _set_combo_value(rtk_deck_cb, cfg.rtk_deck, _deck_names())
         _set_combo_value(rtk_note_type_cb, cfg.rtk_note_type, _note_type_names())
         refresh_rtk_fields(cfg.rtk_note_type, preserve_missing=True)
