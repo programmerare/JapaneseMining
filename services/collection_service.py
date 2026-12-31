@@ -176,4 +176,8 @@ class CollectionService:
         if not isinstance(model, dict):
             raise TypeError(f"add_model_to_models expects a NotetypeDict (dict), got {type(model).__name__}")
         return self._col.models.add(model)
+
+    def get_scheduler_today(self) -> int:
+        """Return the current day in the Anki scheduler."""
+        return self._col.sched.today
     
