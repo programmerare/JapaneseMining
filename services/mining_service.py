@@ -131,7 +131,6 @@ class MiningService:
             ]
             if missing:
                 return False, (
-                    
                     f"Note type “{note_type_name}” already exists but is missing "
                     f'required fields: {", ".join(missing)}. '
                     "Choose a different name or add the missing fields manually."
