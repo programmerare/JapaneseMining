@@ -556,13 +556,10 @@ class RTKService():
         existing = self._find_rtk_note_in_deck(
             kanji, deck_name=self._config.rtk_deck, note_type=self._config.rtk_note_type
         )
+        keyword = known_keywords.get(kanji, "")
 
         if existing is None:
-            note = self._create_rtk_note(kanji=kanji, tags=tags, heisig_rows={kanji: row})
-            if is_known and known_keywords.get(kanji):
-                kw_field = self._config.rtk_keyword_field
-                if kw_field and has_field(note, kw_field) and not get_field(note, kw_field).strip():
-                    set_field(note, kw_field, known_keywords[kanji])
+            note = self._create_rtk_note(kanji=kanji, keyword=keyword, tags=tags, heisig_rows={kanji: row})
             self._collection_service.add_note(note, deck_id)
             return note, True
 
@@ -678,16 +675,13 @@ class RTKService():
         return self._collection_service.get_note_by_note_id(note_ids[0])
 
     def _create_rtk_note(
-        self, kanji: str, alt_kanji: str = "", tags: list[str] | None = None,
+        self, kanji: str, alt_kanji: str = "", keyword: str = "", tags: list[str] | None = None,
         heisig_rows: dict[str, dict] | None = None,
     ) -> Note:
         """
         Create a new RTK note filled from Heisig data where possible.
         Only writes into fields that exist on the note type.
-
-        NOTE: the original docstring claimed this returns None for a
-        duplicate/empty note — it never actually did that; dup-checking
-        happens in the caller (add_kanji_to_rtk_deck). Fixed here.
+        If no keyword provided, use the Heisig data.
         """
         model = self._collection_service.get_model_by_name(self._config.rtk_note_type)
         if model is None:
@@ -700,6 +694,7 @@ class RTKService():
         kanji_field = self._config.rtk_kanji_field
         alt_field = self._config.rtk_alternative_kanji_field
         meanings_field = self._config.rtk_meanings_field
+        keyword_field = self._config.rtk_keyword_field
 
         if kanji_field and has_field(note, kanji_field):
             set_field(note, kanji_field, kanji)
@@ -708,6 +703,9 @@ class RTKService():
         if meanings_field and has_field(note, meanings_field):
             meanings = self._kanji_data_service.get_kanji_meanings(kanji) or []
             set_field(note, meanings_field, " · ".join(m for m in meanings if m))
+        if keyword_field and has_field(note, keyword_field):
+            if keyword:
+                set_field(note, keyword_field, keyword)
 
         for tag in ["JapaneseMining::RTK", *(tags or [])]:
             if tag and tag not in note.tags:
