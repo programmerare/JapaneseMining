@@ -498,7 +498,7 @@ class RTKService():
         schedule_min_days: int, schedule_max_days: int,
     ) -> tuple[int, int]:
         """
-        1. Ensure all Heisig 6th-ed kanji (\u22642200) exist as notes in the RTK deck.
+        1. Ensure all Heisig 6th-ed kanji (≤2200) exist as notes in the RTK deck.
         2. For the imported subset: mark cards suspended or scheduled, tag Imported-Known.
         3. Remaining notes stay as new cards (not learned).
         4. Rebuild learned_kanji.csv from the deck (source of truth).
