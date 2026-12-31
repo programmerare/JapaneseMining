@@ -201,7 +201,10 @@ class BackupService:
             )
 
         deck_name = deck_name or self._default_restore_deck_name(doc.meta.created_at)
-        deck_id = self._collection_service.get_or_create_deck_id_by_deck_name(deck_name)
+        deck_id = self._collection_service.get_deck_id_by_deck_name(deck_name)
+        if deck_id is not None:
+            raise JapaneseMiningError(f"Deck “{deck_name}” already exists.")
+        deck_id = self._collection_service.create_deck_by_deck_name(deck_name)
         model = self._ensure_note_type(doc.note_type)
 
         created = 0
