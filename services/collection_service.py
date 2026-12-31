@@ -110,6 +110,18 @@ class CollectionService:
         if not card:
             return None
         return self._col.decks.name(card.did)
+
+    def get_deck_id_by_deck_name(self, deck_name: str) -> DeckId | None:
+        """Return the deck id for the given deck name, or None if not found."""
+        if not isinstance(deck_name, str):
+            raise TypeError(f"get_deck_id_by_deck_name expects a string, got {type(deck_name).__name__}")
+        return self._col.decks.id(deck_name, create=False)
+
+    def create_deck_by_deck_name(self, deck_name: str) -> DeckId:
+        """Create a new deck with the given name and return its deck id."""
+        if not isinstance(deck_name, str):
+            raise TypeError(f"create_deck_by_deck_name expects a string, got {type(deck_name).__name__}")
+        return self._col.decks.id(deck_name, create=True)
     
     def get_or_create_deck_id_by_deck_name(self, deck_name: str) -> DeckId | None:
         """Return the deck id for the given deck name. Creates the deck if it does not exist."""
