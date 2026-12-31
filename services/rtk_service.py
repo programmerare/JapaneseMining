@@ -585,6 +585,11 @@ class RTKService():
             if suspend:
                 card.queue = -1
             else:
+                if schedule_min_days > schedule_max_days:
+                    raise JapaneseMiningError(
+                        "schedule_min_days must be <= schedule_max_days.",
+                        details=f"Got schedule_min_days={schedule_min_days}, schedule_max_days={schedule_max_days}.",
+                    )
                 days = random.randint(schedule_min_days, schedule_max_days)
                 card.type = 2
                 card.queue = 2
