@@ -2,20 +2,20 @@ RTK_FRONT_HTML = r"""
 <div class="card-content">
 
   <div class="keyword">
-    {{#Heisig Number}}
+    {{#Keyword}}
       <a href="https://hochanh.github.io/rtk/{{Kanji}}/index.html">
         {{Keyword}}
       </a>
-    {{/Heisig Number}}
+    {{/Keyword}}
 
-    {{^Heisig Number}}
+    {{^Keyword}}
       <div class="not-found">
         <span>Kanji not found</span>
         <a href="https://jisho.org/search/{{Kanji}}%20%23kanji">
           Jisho: {{Kanji}}
         </a>
       </div>
-    {{/Heisig Number}}
+    {{/Keyword}}
   </div>
 
 </div>
@@ -26,15 +26,15 @@ RTK_BACK_HTML = r"""
 
   <!-- Header -->
   <div class="keyword">
-    {{#Heisig Number}}
+    {{#Keyword}}
       <a href="https://hochanh.github.io/rtk/{{Kanji}}/index.html">
         {{Keyword}}
       </a>
-    {{/Heisig Number}}
+    {{/Keyword}}
 
-    {{^Heisig Number}}
+    {{^Keyword}}
       <span class="keyword-unknown">Kanji not found</span>
-    {{/Heisig Number}}
+    {{/Keyword}}
   </div>
 
   {{#Meanings}}
