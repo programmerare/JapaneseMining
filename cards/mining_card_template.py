@@ -291,7 +291,7 @@ hr {
 
         if (!meaning) return;
 
-        tooltip.textContent = `${kanji}: ${meaning}`;
+        tooltip.innerHTML = `${kanji}: ${meaning}`;
         tooltip.style.display = "block";
     });
 
