@@ -250,10 +250,7 @@ class MiningService:
         if no_kanji and get_field(note, "No Kanji") != "1":
             plan.no_kanji = True
 
-        if (
-            "Usually written using kana alone" in get_field(note, "Tags")
-            and get_field(note, "Usually Kana") != "1"
-        ):
+        if ("Usually written using kana alone" in get_field(note, "Tags")):
             plan.usually_kana = True
 
         previous_known = get_field(note, "Kanji is known")
@@ -274,8 +271,12 @@ class MiningService:
         if plan.no_kanji:
             note["No Kanji"] = "1"
             note["Usually Kana"] = "1"
+
         if plan.usually_kana:
             note["Usually Kana"] = "1"
+        else:
+            note["Usually Kana"] = ""
+
         if plan.kanji_is_known is not None:
             note["Kanji is known"] = plan.kanji_is_known
             if plan.newly_known:
